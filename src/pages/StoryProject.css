@@ -1,0 +1,8 @@
+.story-project-no-transitions,
+.story-project-no-transitions *,
+.story-project-no-transitions *::before,
+.story-project-no-transitions *::after {
+  animation: none !important;
+  scroll-behavior: auto !important;
+  transition: none !important;
+}

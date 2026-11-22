@@ -1,0 +1,452 @@
+/*
+ * Defined at :root (not just .hbsp-cards) because the write step renders
+ * .hbsp-write-card as a standalone card outside the .hbsp-cards wrapper.
+ */
+:root {
+  --blue: #2563eb;
+  --navy: #17316e;
+  --paper: #f1f5ff;
+  --line: #acc5ef;
+}
+
+.hbsp-cards {
+  position: relative;
+  color: var(--navy);
+  border-radius: 2rem;
+  padding: 2.5rem 1.5rem 3rem;
+}
+
+.hbsp-cards *,
+.hbsp-cards *::before,
+.hbsp-cards *::after {
+  box-sizing: border-box;
+}
+
+.hbsp-cards [hidden] {
+  display: none !important;
+}
+
+.hbsp-cards h1,
+.hbsp-cards h2,
+.hbsp-cards h3,
+.hbsp-cards button {
+  font-family: inherit;
+}
+
+/* Heading */
+.hbsp-cards__heading {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  margin-bottom: 2.25rem;
+}
+
+.hbsp-cards__heading h2 {
+  margin: 0 0 0.4rem;
+  color: var(--navy);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  font-weight: 900;
+}
+
+.hbsp-cards__heading p {
+  margin: 0;
+  color: #42547b;
+  font-size: 1.05rem;
+  font-weight: 500;
+}
+
+/* Topic grid */
+.hbsp-topic-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1.75rem;
+  row-gap: 0;
+  align-items: start;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.hbsp-topic-card,
+.hbsp-prompt-card,
+.hbsp-write-card {
+  background-color: var(--paper);
+  border: 4px solid var(--line);
+  border-radius: 14px;
+  color: var(--navy);
+}
+
+.hbsp-card-blob {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: rgba(148, 189, 246, 0.55);
+  pointer-events: none;
+}
+
+/*
+ * These story-composer cards intentionally use rounded corners and circular
+ * decorative blobs per an approved design mockup, overriding the site-wide
+ * "square corners everywhere but buttons" reset in index.css. That reset's
+ * `:not([data-ui-button]):not([role="button"]):not(input[type=...])` chain
+ * carries 5 attribute-selector specificity points, so a single repeated
+ * class plus `!important` is needed to out-specify it here. Scoped to this
+ * component only.
+ */
+.hbsp-write-card.hbsp-write-card.hbsp-write-card.hbsp-write-card.hbsp-write-card.hbsp-write-card {
+  border-radius: 14px !important;
+}
+
+.hbsp-cards.hbsp-cards.hbsp-cards.hbsp-cards.hbsp-cards.hbsp-cards {
+  border-radius: 2rem !important;
+}
+
+.hbsp-card-blob.hbsp-card-blob.hbsp-card-blob.hbsp-card-blob.hbsp-card-blob.hbsp-card-blob {
+  border-radius: 50% !important;
+}
+
+.hbsp-card-blob--tl { top: -24px; left: -24px; }
+.hbsp-card-blob--br { right: -24px; bottom: -24px; }
+
+.hbsp-topic-card > :not(.hbsp-card-blob),
+.hbsp-prompt-card > :not(.hbsp-card-blob),
+.hbsp-write-card > :not(.hbsp-card-blob) {
+  position: relative;
+  z-index: 1;
+}
+
+.hbsp-topic-card {
+  position: relative;
+  grid-row: 1;
+  overflow: hidden;
+  min-height: 196px;
+  padding: 2.1rem 1.5rem 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.hbsp-topic-card:hover,
+.hbsp-topic-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 25px rgba(23, 49, 110, 0.16);
+  outline: none;
+}
+
+.hbsp-topic-card.is-active {
+  border-color: var(--blue);
+  box-shadow: 0 12px 25px rgba(23, 49, 110, 0.16);
+}
+
+.hbsp-logo {
+  display: flex;
+  justify-content: center;
+  margin: 0 0 0.75rem;
+}
+
+.hbsp-logo__mark {
+  display: block;
+  width: 118px;
+  height: 33px;
+  object-fit: contain;
+}
+
+.hbsp-logo--small .hbsp-logo__mark {
+  width: 110px;
+  height: 31px;
+}
+
+.hbsp-topic-card strong {
+  display: block;
+  font-size: 1.2rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.hbsp-topic-card span {
+  display: block;
+  margin-top: 0.75rem;
+  color: #53658b;
+  font-size: 0.9rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Prompt deck (fanned stack under the selected topic column) */
+.hbsp-prompt-panel {
+  grid-column: span 1;
+  grid-row: 2;
+  margin-top: -18px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  z-index: 5;
+}
+
+.hbsp-prompt-deck {
+  width: 100%;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.hbsp-prompt-card {
+  position: relative;
+  width: 100%;
+  height: 210px;
+  margin-top: -138px;
+  padding: 1.1rem 1.25rem 1rem;
+  display: block;
+  text-align: center;
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s;
+}
+
+.hbsp-prompt-card:first-child {
+  margin-top: 0;
+}
+
+.hbsp-prompt-card:hover,
+.hbsp-prompt-card:focus-visible {
+  transform: translateY(-10px);
+  border-color: var(--blue);
+  box-shadow: 0 12px 26px rgba(23, 49, 110, 0.22);
+  outline: none;
+  /* Beats the per-card inline z-index (stacking order) set in JSX. */
+  z-index: 20 !important;
+}
+
+.hbsp-prompt-card__title {
+  display: block;
+  font-size: 1rem;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.hbsp-prompt-card__text {
+  display: block;
+  margin-top: 0.65rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+  color: var(--navy);
+}
+
+@keyframes hbsp-deal-card {
+  0% {
+    opacity: 0;
+    transform: translateY(-140px) scale(0.88);
+  }
+  65% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.hbsp-prompt-panel.is-dealing .hbsp-prompt-card,
+/* The Story Project page globally disables animation/transition via
+   .story-project-no-transitions (see StoryProject.css) to kill idle
+   background-blob pulsing. Re-assert the deal-in animation here with
+   matching specificity so the prompt cards still slide/fan in. */
+.story-project-no-transitions .hbsp-prompt-panel.is-dealing .hbsp-prompt-card {
+  animation: hbsp-deal-card 0.48s cubic-bezier(0.2, 0.8, 0.2, 1) both !important;
+}
+.hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(2),
+.story-project-no-transitions .hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(2) { animation-delay: 0.07s !important; }
+.hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(3),
+.story-project-no-transitions .hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(3) { animation-delay: 0.14s !important; }
+.hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(4),
+.story-project-no-transitions .hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(4) { animation-delay: 0.21s !important; }
+.hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(5),
+.story-project-no-transitions .hbsp-prompt-panel.is-dealing .hbsp-prompt-card:nth-child(5) { animation-delay: 0.28s !important; }
+
+.hbsp-write-freely {
+  display: block;
+  width: 100%;
+  margin-top: 1.1rem;
+  padding: 0.7rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-align: center;
+  cursor: pointer;
+}
+
+.hbsp-write-freely:hover,
+.hbsp-write-freely:focus-visible {
+  text-decoration: underline;
+  outline: none;
+}
+
+.hbsp-cards__switch {
+  text-align: center;
+  margin-top: 1.75rem;
+}
+
+.hbsp-cards__switch button {
+  border: 0;
+  background: transparent;
+  color: var(--blue);
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.hbsp-cards__switch button:hover {
+  text-decoration: underline;
+}
+
+/* Write card */
+.hbsp-write-card {
+  position: relative;
+  overflow: hidden;
+  width: min(790px, 100%);
+  margin: 0 auto;
+  padding: 2.25rem 2.5rem 2.25rem;
+  box-shadow: 0 16px 35px rgba(23, 49, 110, 0.16);
+}
+
+.hbsp-write-card h2 {
+  margin: 0;
+  text-align: center;
+  font-size: 1.85rem;
+  font-weight: 800;
+}
+
+.hbsp-selected-prompt {
+  max-width: 660px;
+  margin: 0.6rem auto 1.5rem;
+  text-align: center;
+  color: #4c5f88;
+  font-size: 1rem;
+}
+
+.hbsp-response {
+  display: block;
+  width: 100%;
+  min-height: 260px;
+  padding: 6px 10px 0;
+  border: 0;
+  border-radius: 0;
+  outline: 0;
+  resize: vertical;
+  color: var(--navy);
+  font-size: 1.05rem;
+  line-height: 44px;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 41px,
+    var(--navy) 42px,
+    var(--navy) 44px
+  );
+}
+
+.hbsp-response:focus {
+  box-shadow: inset 0 0 0 2px rgba(37, 99, 235, 0.2);
+}
+
+.hbsp-form-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0.9rem 0 1.1rem;
+  color: #56688d;
+  font-size: 0.8rem;
+}
+
+.hbsp-actions {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.hbsp-primary,
+.hbsp-secondary {
+  min-width: 160px;
+  padding: 0.8rem 1.5rem;
+  border: 2px solid var(--blue);
+  border-radius: 999px;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 700;
+}
+
+.hbsp-primary {
+  background: var(--blue);
+  color: #fff;
+}
+
+.hbsp-primary:hover {
+  background: #1d4ed8;
+}
+
+.hbsp-primary:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.hbsp-secondary {
+  background: #fff;
+  color: var(--blue);
+}
+
+.hbsp-form-status {
+  min-height: 24px;
+  margin: 0.9rem 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+
+.hbsp-form-status.is-error { color: #b42318; }
+.hbsp-form-status.is-success { color: #137333; }
+
+@media (max-width: 850px) {
+  .hbsp-topic-grid {
+    grid-template-columns: 1fr;
+    width: min(560px, 100%);
+    margin: 0 auto;
+    row-gap: 1.1rem;
+  }
+  .hbsp-topic-card { grid-row: auto; min-height: 160px; }
+  .hbsp-prompt-panel { grid-column: 1 !important; grid-row: auto; margin-top: -18px; }
+}
+
+@media (max-width: 560px) {
+  .hbsp-cards { padding: 2rem 1rem 2.5rem; }
+  .hbsp-write-card { padding: 1.2rem 1rem 1.5rem; }
+  .hbsp-write-card h2 { font-size: 1.4rem; }
+  .hbsp-response {
+    font-size: 1rem;
+    line-height: 38px;
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 36px,
+      var(--navy) 37px,
+      var(--navy) 39px
+    );
+  }
+  .hbsp-form-meta { flex-direction: column; gap: 0.25rem; }
+  .hbsp-primary,
+  .hbsp-secondary { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hbsp-prompt-panel.is-dealing .hbsp-prompt-card {
+    animation: none !important;
+  }
+  .hbsp-prompt-card,
+  .hbsp-topic-card {
+    transition: none !important;
+  }
+}
